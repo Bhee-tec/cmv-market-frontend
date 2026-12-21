@@ -1,0 +1,62 @@
+/* @import url() FONT IMPORTS MUST ALWAYS BE AT THE VERY TOP OF THIS FILE, ABOVE THE TAILWIND IMPORTS — DO NOT DELETE THIS COMMENT */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* CRITICAL: THE FOLLOWING TAILWIND IMPORTS MUST NEVER BE DELETED OR REORDERED — DO NOT DELETE THIS COMMENT */
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* END TAILWIND IMPORTS — ALL OTHER CSS MUST GO BELOW THIS LINE */
+:root {
+  --color-bg-primary: #f3f5f8;
+  --color-bg-secondary: #f7f8fa;
+  --color-bg-tertiary: #e6eaf0;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-border: #dbe1ea;
+  --color-border-subtle: #e8ecf2;
+  --color-brand-blue: #1d4ed8;
+  --color-brand-blue-hover: #2563eb;
+  --color-brand-blue-dark: #1e40af;
+  --color-surface: #ffffff;
+  --color-surface-2: #f7f8fa;
+  --color-success: #059669;
+  --color-error: #e11d48;
+  --color-warning: #f59e0b;
+}
+.dark {
+  --color-bg-primary: #0b1120;
+  --color-bg-secondary: #111827;
+  --color-bg-tertiary: #1f2937;
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-border: #334155;
+  --color-border-subtle: #1f2937;
+  --color-brand-blue: #3b82f6;
+  --color-brand-blue-hover: #60a5fa;
+  --color-brand-blue-dark: #2563eb;
+  --color-surface: #111827;
+  --color-surface-2: #0f172a;
+  --color-success: #34d399;
+  --color-error: #fb7185;
+  --color-warning: #fbbf24;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-width: 320px;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+button, input, select, textarea { font: inherit; }
+img { display: block; max-width: 100%; }
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: var(--color-bg-secondary); }
+::-webkit-scrollbar-thumb { border-radius: 999px; background: var(--color-border); }
+*:focus-visible { outline: 2px solid var(--color-brand-blue); outline-offset: 2px; }
+.safe-area-bottom { padding-bottom: env(safe-area-inset-bottom); }

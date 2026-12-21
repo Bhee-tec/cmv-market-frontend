@@ -1,0 +1,16 @@
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { FacebookIcon, InstagramIcon, MailIcon, TwitterIcon, YoutubeIcon } from 'lucide-react';
+import { toast } from 'sonner';
+import { Button } from '../ui/Button';
+
+export function Footer() {
+  const [email, setEmail] = useState('');
+  const submit = (event: React.FormEvent) => {event.preventDefault();toast.success('You are subscribed');setEmail('');};
+  const columns = [
+  { title: 'Shop', links: [['Electronics', '/category/electronics'], ['Fashion', '/category/fashion'], ['Home & Living', '/category/home-living'], ['Groceries', '/category/groceries'], ['Today’s Deals', '/deals']] },
+  { title: 'Need help?', links: [['Help Centre', '/support'], ['Contact Us', '/contact'], ['Track Order', '/account'], ['Returns & Refunds', '/faq'], ['FAQs', '/faq']] },
+  { title: 'About CMV', links: [['About Us', '/about'], ['Official Stores', '/brands'], ['Privacy Policy', '/privacy'], ['Terms of Service', '/terms']] }];
+
+  return <footer className="mt-10 border-t border-border-color bg-slate-950 text-slate-300"><div className="border-b border-slate-800 bg-slate-900"><div className="container mx-auto grid gap-4 px-4 py-6 lg:grid-cols-[1fr_1.2fr] lg:items-center"><div><h2 className="font-bold text-white">Get deals in your inbox</h2><p className="text-sm text-slate-400">Weekly offers, new arrivals and voucher drops.</p></div><form onSubmit={submit} className="flex gap-2"><div className="relative flex-1"><MailIcon className="absolute left-3 top-3 h-5 w-5 text-slate-500" /><input value={email} onChange={(event) => setEmail(event.target.value)} type="email" placeholder="Email address" className="h-11 w-full rounded-lg border border-slate-700 bg-slate-950 pl-10 pr-3 text-sm text-white placeholder:text-slate-500 focus:border-brand-blue focus:outline-none" required /></div><Button type="submit" variant="inverted">Subscribe</Button></form></div></div><div className="container mx-auto px-4 py-8"><div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5"><div className="lg:col-span-2"><Link to="/" className="mb-4 flex items-center gap-2"><span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-blue text-xl font-extrabold text-white">C</span><span className="text-xl font-extrabold text-white">CMV Market</span></Link><p className="max-w-sm text-sm leading-6 text-slate-400">A Nigerian marketplace for quality products, trusted sellers and reliable nationwide delivery.</p><div className="mt-5 flex gap-2">{[FacebookIcon, TwitterIcon, InstagramIcon, YoutubeIcon].map((Icon, index) => <a key={index} href="#" className="rounded-md border border-slate-700 p-2 hover:border-brand-blue hover:text-white" aria-label="Social media"><Icon className="h-4 w-4" /></a>)}</div></div>{columns.map((column) => <div key={column.title}><h3 className="mb-3 text-sm font-bold text-white">{column.title}</h3><ul className="space-y-2 text-sm">{column.links.map(([label, path]) => <li key={label}><Link to={path} className="hover:text-white">{label}</Link></li>)}</ul></div>)}</div><div className="mt-8 flex flex-col justify-between gap-2 border-t border-slate-800 pt-5 text-xs text-slate-500 sm:flex-row"><p>© {new Date().getFullYear()} CMV Market. All rights reserved.</p><p>Secure payments • Nationwide delivery • Nigerian support</p></div></div></footer>;
+}
