@@ -3,6 +3,12 @@ export interface Product {
   name: string;
   brand: string;
   price: number;
+  currency?: string;
+  variants?: {
+  id: string;
+  options: Record<string, string>;
+  }[];
+  selectedVariantId?: string;
   originalPrice?: number;
   discount?: number;
   rating: number;
