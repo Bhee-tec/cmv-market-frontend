@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The project's base directory is `cmv-market`, so paths here are relative to it.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Client-side routes (React Router) need to load index.html on direct visits.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
